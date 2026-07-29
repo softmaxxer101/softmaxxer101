@@ -1,212 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALIS - Interactive Cybernetic Banner</title>
-  <style>
-    :root {
-      --bg-black: #050608;
-      --cyan-glow: #00f3ff;
-      --purple-glow: #bd00ff;
-      --chrome-light: #e6f9ff;
-      --chrome-dark: #4a5568;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: #000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-
-    /* 3:1 Banner Container */
-    .banner-container {
-      position: relative;
-      width: 100%;
-      max-width: 1200px;
-      aspect-ratio: 3 / 1;
-      background: var(--bg-black);
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 243, 255, 0.2);
-      box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), 0 0 50px rgba(189, 0, 255, 0.1);
-    }
-
-    /* Background Mathematical Curves & Grid */
-    .bg-math-layer {
-      position: absolute;
-      inset: 0;
-      background-image: 
-        radial-gradient(circle at 50% 50%, rgba(189, 0, 255, 0.12) 0%, transparent 70%),
-        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
-      opacity: 0.8;
-    }
-
-    /* SVG Background Canvas for Fiber-Optics & Formulas */
-    .svg-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    /* Animated Fiber-Optic Neural Synapses */
-    .synapse-line {
-      fill: none;
-      stroke: url(#synapse-gradient);
-      stroke-width: 2;
-      stroke-dasharray: 8 12;
-      animation: flow 15s linear infinite;
-    }
-
-    .synapse-node {
-      fill: var(--cyan-glow);
-      filter: drop-shadow(0 0 6px var(--cyan-glow));
-      animation: pulse 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes flow {
-      0% { stroke-dashoffset: 1000; }
-      100% { stroke-dashoffset: 0; }
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.8); opacity: 0.6; }
-      100% { transform: scale(1.3); opacity: 1; }
-    }
-
-    /* Dynamic Interactive 3D/Glass Text Element */
-    .text-wrapper {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10;
-    }
-
-    .interactive-title {
-      font-size: clamp(4rem, 12vw, 9rem);
-      font-weight: 900;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: transparent;
-      background: linear-gradient(
-        135deg,
-        #ffffff 0%,
-        var(--cyan-glow) 25%,
-        #a0aec0 50%,
-        var(--purple-glow) 75%,
-        #ffffff 100%
-      );
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      
-      /* Glassmorphism 3D effect layered with dropshadows */
-      filter: 
-        drop-shadow(0 4px 0px #1a202c)
-        drop-shadow(0 10px 15px rgba(0, 243, 255, 0.4))
-        drop-shadow(0 0 35px rgba(189, 0, 255, 0.5));
-      
-      cursor: pointer;
-      user-select: text; /* Real text selectable */
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
-      animation: shine 6s linear infinite;
-    }
-
-    .interactive-title:hover {
-      transform: scale(1.03) translateZ(10px);
-      filter: 
-        drop-shadow(0 6px 0px #2d3748)
-        drop-shadow(0 15px 25px rgba(0, 243, 255, 0.8))
-        drop-shadow(0 0 50px rgba(189, 0, 255, 0.8));
-    }
-
-    @keyframes shine {
-      to { background-position: 200% center; }
-    }
-
-    /* Subtle Floating Math Overlay */
-    .math-text {
-      font-family: 'Courier New', monospace;
-      font-size: 0.75rem;
-      fill: rgba(0, 243, 255, 0.25);
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Alis — Neural Topology Banner</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #020204; height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1500px; height: 500px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse at 50% 38%, #0b0f1a 0%, #05060a 55%, #020204 100%);
+    overflow: hidden;
+    perspective: 1200px;
+  }
+  canvas { position: absolute; top: 0; left: 0; display: block; }
+  #formulas { position: absolute; inset: 0; pointer-events: none; }
+  .formula {
+    position: absolute;
+    color: rgba(140,190,255,0.20);
+    font-family: Georgia, 'Cambria Math', serif;
+    font-style: italic;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .badge {
+    position: absolute;
+    padding: 5px 12px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: rgba(190,225,255,0.85);
+    background: rgba(20,30,50,0.45);
+    border: 1px solid rgba(110,190,255,0.35);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(90,180,255,0.15);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #textWrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  #glass {
+    position: absolute;
+    width: 620px; height: 200px;
+    left: 50%; top: 46%;
+    transform: translate(-50%, -50%) translateZ(20px);
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(140,200,255,0.02) 45%, rgba(160,100,255,0.06));
+    border: 1px solid rgba(160,210,255,0.18);
+    border-radius: 20px;
+    box-shadow: inset 0 0 40px rgba(120,190,255,0.10), 0 0 60px rgba(120,80,255,0.14);
+  }
+  #alis {
+    position: relative;
+    font-size: 180px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1;
+    transform: translateZ(50px);
+    background-image: linear-gradient(180deg,
+      #f6fbff 0%, #cdeeff 14%, #8fd6ee 26%, #e6f6ff 38%,
+      #6fc9e6 50%, #f0faff 62%, #5db9dc 74%, #cfeeff 86%, #4aa9cf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter:
+      drop-shadow(0 0 16px rgba(90,210,255,0.55))
+      drop-shadow(0 0 42px rgba(150,100,255,0.40))
+      drop-shadow(0 6px 6px rgba(0,0,0,0.55));
+  }
+  #tagline {
+    position: absolute;
+    left: 50%; top: 74%;
+    transform: translate(-50%, -50%);
+    color: rgba(180,220,255,0.75);
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  #handles {
+    position: absolute;
+    bottom: 42px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 26px;
+    font-size: 13px;
+    color: rgba(150,190,230,0.55);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  #handles span { color: rgba(120,220,255,0.7); }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0,0,0,0.55) 100%);
+  }
+</style>
 </head>
 <body>
-
-  <div class="banner-container" id="banner">
-    <div class="bg-math-layer"></div>
-
-    <!-- SVG Layer for Fiber Optics, Math, & Nodes -->
-    <svg class="svg-canvas" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="synapse-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.8"/>
-          <stop offset="50%" stop-color="#bd00ff" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#00f3ff" stop-opacity="0.2"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Loss Curve Lines in Background -->
-      <path d="M 50,250 Q 200,240 350,180 T 700,80 T 1150,50" fill="none" stroke="rgba(189,0,255,0.15)" stroke-width="2" />
-      <path d="M 50,200 Q 300,190 500,120 T 900,90 T 1150,85" fill="none" stroke="rgba(0,243,255,0.15)" stroke-dasharray="4 4" stroke-width="1.5" />
-
-      <!-- Synaptic Neural Connections passing through center -->
-      <path class="synapse-line" d="M -100,150 C 300,50 400,280 1300,150" />
-      <path class="synapse-line" d="M -100,200 C 400,320 800,20 1300,220" />
-
-      <!-- Nodes -->
-      <circle class="synapse-node" cx="250" cy="120" r="4" />
-      <circle class="synapse-node" cx="950" cy="220" r="5" />
-      <circle class="synapse-node" cx="600" cy="70" r="3" />
-
-      <!-- Formulas -->
-      <text x="80" y="80" class="math-text">L(θ) = -1/N ∑ [y log(ŷ) + (1-y)log(1-ŷ)]</text>
-      <text x="850" y="280" class="math-text">∇_θ J(θ) = E [ ∇_θ log π_θ(s,a) Q(s,a) ]</text>
-      <text x="920" y="70" class="math-text">Attention(Q,K,V) = softmax(QKᵀ / √dₖ)V</text>
-    </svg>
-
-    <!-- Interactive Real Typography -->
-    <div class="text-wrapper">
-      <h1 class="interactive-title" contenteditable="true" spellcheck="false">ALIS</h1>
-    </div>
+<div id="stage">
+  <canvas id="net"></canvas>
+  <div id="formulas"></div>
+  <div id="textWrap">
+    <div id="glass"></div>
+    <div id="alis">ALIS</div>
   </div>
+  <div id="tagline">Deep learning &amp; AI enthusiast &middot; seeking deep</div>
+  <div id="handles"><span>@import_alis</span> &middot; alisintensorland.blogspot.com &middot; <span>github.com/softmaxxer101</span></div>
+  <div id="vignette"></div>
+</div>
 
-  <script>
-    // Parallax interactive tilt effect on mouse movement
-    const banner = document.getElementById('banner');
-    const title = document.querySelector('.interactive-title');
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var W = 1500, H = 500;
+  var canvas = document.getElementById('net');
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
 
-    banner.addEventListener('mousemove', (e) => {
-      const rect = banner.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      
-      const tiltX = (y / rect.height) * 15;
-      const tiltY = -(x / rect.width) * 15;
+  function inExclusionZone(x, y) {
+    return x > 420 && x < 1080 && y > 130 && y < 400;
+  }
 
-      title.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+  function randomPointOutside() {
+    var x, y, tries = 0;
+    do {
+      x = Math.random() * W;
+      y = Math.random() * H;
+      tries++;
+    } while (inExclusionZone(x, y) && tries < 30);
+    return { x: x, y: y };
+  }
+
+  var N = 42;
+  var nodes = [];
+  for (var i = 0; i < N; i++) {
+    var p = randomPointOutside();
+    nodes.push({
+      x: p.x, y: p.y,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18,
+      r: 1.4 + Math.random() * 2.0,
+      phase: Math.random() * Math.PI * 2,
+      hue: Math.random() < 0.5 ? 'cyan' : 'purple'
     });
+  }
 
-    banner.addEventListener('mouseleave', () => {
-      title.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-    });
-  </script>
+  var edges = [];
+  for (var a = 0; a < N; a++) {
+    var dists = [];
+    for (var b = 0; b < N; b++) {
+      if (a === b) continue;
+      var dx = nodes[a].x - nodes[b].x;
+      var dy = nodes[a].y - nodes[b].y;
+      dists.push({ j: b, d: dx * dx + dy * dy });
+    }
+    dists.sort(function (p1, p2) { return p1.d - p2.d; });
+    var k = 1 + Math.floor(Math.random() * 2);
+    for (var n = 0; n < k; n++) {
+      if (dists[n].d < 320 * 320) {
+        edges.push({ a: a, b: dists[n].j, t: Math.random(), speed: 0.002 + Math.random() * 0.004 });
+      }
+    }
+  }
 
+  var t = 0;
+  function draw() {
+    t += 1;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.lineWidth = 0.6;
+    for (var e = 0; e < edges.length; e++) {
+      var edge = edges[e];
+      var A = nodes[edge.a], B = nodes[edge.b];
+      var grad = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
+      grad.addColorStop(0, 'rgba(90,210,255,0.14)');
+      grad.addColorStop(1, 'rgba(160,100,255,0.12)');
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.stroke();
+
+      edge.t += edge.speed;
+      if (edge.t > 1) edge.t = 0;
+      var px = A.x + (B.x - A.x) * edge.t;
+      var py = A.y + (B.y - A.y) * edge.t;
+      ctx.beginPath();
+      ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(190,235,255,0.9)';
+      ctx.shadowColor = 'rgba(120,220,255,0.9)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    for (var i2 = 0; i2 < nodes.length; i2++) {
+      var nd = nodes[i2];
+      nd.x += nd.vx; nd.y += nd.vy;
+      if (nd.x < 0 || nd.x > W) nd.vx *= -1;
+      if (nd.y < 0 || nd.y > H) nd.vy *= -1;
+      var pulse = 0.6 + 0.4 * Math.sin(t * 0.03 + nd.phase);
+      var c = nd.hue === 'cyan'
+        ? 'rgba(110,220,255,' + (0.5 * pulse + 0.2) + ')'
+        : 'rgba(170,120,255,' + (0.5 * pulse + 0.2) + ')';
+      ctx.beginPath();
+      ctx.arc(nd.x, nd.y, nd.r * pulse + 1, 0, Math.PI * 2);
+      ctx.fillStyle = c;
+      ctx.shadowColor = c;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  var formulaTexts = [
+    'L = -sum(y log yhat)', 'softmax(z)_i = e^z_i / sum(e^z_j)', 'Attention(Q,K,V)',
+    'grad_theta J(theta)', 'W <- W - eta * grad(W)', 'sigma(Wx+b)',
+    'KV-Cache: K_t, V_t', 'MLA: latent c_t', 'e^{-lambda t}', 'pi(a|s)'
+  ];
+  var fWrap = document.getElementById('formulas');
+  for (var fi = 0; fi < formulaTexts.length; fi++) {
+    var el = document.createElement('div');
+    el.className = 'formula';
+    el.textContent = formulaTexts[fi];
+    var size = 12 + Math.random() * 7;
+    el.style.fontSize = size + 'px';
+    var pt = randomPointOutside();
+    el.style.left = Math.min(pt.x, W - 220) + 'px';
+    el.style.top = Math.max(20, Math.min(pt.y, H - 60)) + 'px';
+    el.style.animation = 'drift' + (fi % 3) + ' ' + (14 + Math.random() * 10) + 's ease-in-out infinite';
+    fWrap.appendChild(el);
+  }
+
+  var badgeTexts = ['Self-Attention', 'Multi-Head', 'Masked Attention', 'KV-Cache', 'Embeddings', 'MIT 6.S191'];
+  for (var bi = 0; bi < badgeTexts.length; bi++) {
+    var b = document.createElement('div');
+    b.className = 'badge';
+    b.textContent = badgeTexts[bi];
+    var bp = randomPointOutside();
+    b.style.left = Math.min(bp.x, W - 150) + 'px';
+    b.style.top = Math.max(16, Math.min(bp.y, H - 40)) + 'px';
+    fWrap.appendChild(b);
+  }
+
+  var styleEl = document.createElement('style');
+  styleEl.textContent =
+    '@keyframes drift0{0%,100%{transform:translateY(0px);}50%{transform:translateY(-14px);}}' +
+    '@keyframes drift1{0%,100%{transform:translateY(0px) translateX(0px);}50%{transform:translateY(10px) translateX(8px);}}' +
+    '@keyframes drift2{0%,100%{transform:translateX(0px);}50%{transform:translateX(-12px);}}';
+  document.head.appendChild(styleEl);
+
+  var textWrap = document.getElementById('textWrap');
+  stage.addEventListener('mousemove', function (ev) {
+    var rect = stage.getBoundingClientRect();
+    var mx = (ev.clientX - rect.left) / rect.width - 0.5;
+    var my = (ev.clientY - rect.top) / rect.height - 0.5;
+    textWrap.style.transition = 'transform 0.05s linear';
+    textWrap.style.transform = 'rotateY(' + (mx * 14) + 'deg) rotateX(' + (-my * 10) + 'deg)';
+  });
+  stage.addEventListener('mouseleave', function () {
+    textWrap.style.transition = 'transform 0.6s ease';
+    textWrap.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  });
+})();
+</script>
 </body>
 </html>
