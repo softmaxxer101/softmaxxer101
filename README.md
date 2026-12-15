@@ -1,71 +1,88 @@
 <div align="center">
 
-<!-- Portfolio — big and first -->
+<!-- Portfolio — primary CTA -->
 <a href="https://softmaxxer101.github.io/">
-  <img src="https://img.shields.io/badge/Portfolio-softmaxxer101.github.io-0a0a0a?style=for-the-badge&logo=github&logoColor=00E5FF&labelColor=000000&color=00E5FF" height="40" alt="Portfolio">
+  <img src="https://img.shields.io/badge/Portfolio-softmaxxer101.github.io-000000?style=for-the-badge&logo=githubpages&logoColor=00E5FF&labelColor=0A0A0A&color=00E5FF" height="42">
 </a>
 
 <br><br>
 
-<!-- Main identity — heavy typing -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=42&duration=2800&pause=1200&color=00E5FF&center=true&vCenter=true&width=700&height=80&lines=alis;softmaxxer101" alt="alis">
+<!-- Primary identity — large typing -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=48&duration=2600&pause=1400&color=00E5FF&center=true&vCenter=true&width=720&height=90&lines=alis" alt="alis">
+
+<!-- Secondary identity -->
+<img src="https://readme-svg-typing-generator.vercel.app/api?lines=softmaxxer101;Inference+Systems+Engineer&animation=glitch&color=FF5E00&size=28&duration=2200&pause=1600&center=true&vCenter=true&width=800&height=70&repeat=true" alt="handle">
+
+<!-- Role matrix -->
+<img src="https://readme-svg-typing-generator.vercel.app/api?lines=Serving+Architect;Paper→Production;Blackwell+Optimization;Agentic+Workloads;KV-Cache+Systems&animation=matrix&color=00FF9F&size=20&duration=2800&pause=1200&center=true&vCenter=true&width=780&height=50&repeat=true" alt="roles">
 
 <br>
 
-<!-- Role cycle — heavier, slower -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=2200&pause=1800&color=FF5E00&center=true&vCenter=true&width=800&height=50&lines=Inference+Systems+Engineer;Serving+Architect;Paper→Code;Blackwell+Optimizer;Agentic+Workloads" alt="roles">
-
-<br>
-
-<!-- Subtle status line -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=3000&pause=2000&color=666666&center=true&vCenter=true&width=600&height=30&lines=building+systems+that+don’t+collapse+under+load;attention%2C+KV-cache%2C+admission+control%2C+real+hardware" alt="status">
-
-<br><br>
-
-[![X](https://img.shields.io/badge/X-@import__alis-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/import_alis)
-[![GitHub](https://img.shields.io/badge/GitHub-softmaxxer101-000000?style=flat-square&logo=github&logoColor=white)](https://github.com/softmaxxer101)
+[![X](https://img.shields.io/badge/X-@import__alis-000?style=flat-square&logo=x&logoColor=white)](https://x.com/import_alis)
+[![Portfolio](https://img.shields.io/badge/Journal-softmaxxer101.github.io-00E5FF?style=flat-square&logo=readthedocs&logoColor=black)](https://softmaxxer101.github.io/)
 
 </div>
 
 ---
 
-### Recent Horizon
+### Recent Work
 
-**DeepSeek-V4-Flash-NVFP4 on a single B300** (with @yur_o_0)  
-Higher concurrency massively raised throughput but destroyed TTFT. GVR and larger KV blocks were not free wins.
+**DeepSeek-V4-Flash-NVFP4 on single B300** (with @yur_o_0)  
+168 GB checkpoint. Higher concurrency → large throughput gains, severe TTFT inflation. GVR and larger KV blocks were not free wins.
 
-| Concurrency | Decode tok/s | TTFT     |
-|-------------|--------------|----------|
-| 1           | 167          | 25.7 ms  |
-| 8           | 803          | 544 ms   |
-| 32          | **1,529**    | 1.76 s   |
+| Concurrency | Decode tok/s | TTFT      |
+|-------------|--------------|-----------|
+| 1           | 167          | 25.7 ms   |
+| 8           | 803          | 544 ms    |
+| 32          | **1 529**    | 1.76 s    |
 
 [Blog](https://softmaxxer101.github.io/B300-DeepSeek-V4-Optimization/new-b300-deepseek-blog.pdf) · [Repo](https://github.com/softmaxxer101/B300-DeepSeek-V4-Optimization)
 
-**NVIDIA Dynamo distributed inference architecture**  
-Technical paper + analysis.  
+**NVIDIA Dynamo — distributed inference architecture**  
+Co-authored technical paper.  
 [PDF](https://softmaxxer101.github.io/dynamo-architecture/dynamo-architecture.pdf)
 
----
-
-### Systems
-
-| Project | Focus | Status |
-|---------|-------|--------|
-| **Agentic Serving Lab** | 3-phase harness: Qwen3-0.6B → Qwen3.8-27B-NVFP4 (dual 5090s) | Done |
-| **Custom Inference Engine** | vLLM v1 internals from first principles (paged KV, continuous batching, scheduler) | Done |
-| **Inference Gateway** | FastAPI + vLLM: queues, deadlines, SLAs, Prometheus + JSONL | Done |
-| **PagedAttention from scratch** | Pure PyTorch block tables + online softmax | Done |
-
-All write-ups live on the [portfolio](https://softmaxxer101.github.io/).
+**Agentic Serving Lab** — dual RTX 5090s, Qwen3.8-27B-NVFP4, <$20 budget.  
+[Phase reports](https://softmaxxer101.github.io/)
 
 ---
 
-### Stack (cycling)
+### Core Systems
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=1500&color=00E5FF&center=true&vCenter=true&width=700&lines=vLLM%20%7C%20SGLang%20%7C%20TensorRT-LLM;PagedAttention%20%7C%20Continuous+Batching%20%7C%20KV-aware;FastAPI%20%7C%20Prometheus%20%7C%20JSONL+observability;NVFP4%20%7C%20Blackwell%20%7C%20Disaggregated+serving" alt="stack">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2400&pause=1600&color=00E5FF&center=true&vCenter=true&width=820&lines=Custom+vLLM-style+engine+(paged+KV%2C+continuous+batching%2C+scheduler);Inference+gateway+(admission+control%2C+queues%2C+SLAs%2C+Prometheus);PagedAttention+%26+MLA+from+first+principles;Sparse+MoE+disaggregation+experiments" alt="systems">
+
+</div>
+
+| System | Focus | Link |
+|--------|-------|------|
+| Custom Inference Engine | vLLM v1 internals, end-to-end | [qwenchana](https://github.com/softmaxxer101/qwenchana) |
+| Inference Gateway | FastAPI + bounded queues + observability | [inference_gateway](https://github.com/softmaxxer101/inference_gateway) |
+| Agentic Serving | Multi-phase harness, 3050 → dual 5090 | [agentic-serving](https://github.com/softmaxxer101/agentic-serving) |
+| Dynamo work | Architecture paper + AIPerf recipes | [dynamo-architecture](https://github.com/softmaxxer101/dynamo-architecture) |
+
+---
+
+### Stack
+
+<div align="center">
+
+[![Skills](https://skillicons.dev/icons?i=python,pytorch,cuda,linux,docker,prometheus,fastapi&perline=7&theme=dark)](https://skillicons.dev)
+
+<br>
+
+<img src="https://readme-svg-typing-generator.vercel.app/api?lines=vLLM%20%7C%20SGLang%20%7C%20TensorRT-LLM;PagedAttention%20%7C%20Continuous+Batching;NVFP4%20%7C%20Blackwell;Disaggregated+Serving%20%7C%20KV-aware+Routing&animation=neon&color=00E5FF&size=18&duration=2600&pause=1400&center=true&vCenter=true&width=800&height=50&repeat=true" alt="stack-cycle">
+
+</div>
+
+---
+
+### Metrics Focus
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=3000&pause=1800&color=FF5E00&center=true&vCenter=true&width=700&lines=TTFT%20%7C%20TPOT%20%7C%20Throughput;Admission+control%20%7C%20Queue+deadlines;KV-cache+hit+rate%20%7C%20Working+set;Prefill%2FDecode+disaggregation" alt="metrics">
 
 </div>
 
@@ -73,7 +90,15 @@ All write-ups live on the [portfolio](https://softmaxxer101.github.io/).
 
 <div align="center">
 
-**Open to inference engineer / systems roles**  
-[Portfolio](https://softmaxxer101.github.io/) · [X](https://x.com/import_alis)
+**Open to inference engineer / systems roles**
 
-</div>
+[Portfolio](https://softmaxxer101.github.io/) · [X](https://x.com/import_alis) · [GitHub](https://github.com/softmaxxer101)
+
+<br>
+
+
+
+
+
+35 sources
+
